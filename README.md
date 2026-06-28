@@ -9,9 +9,9 @@ An end-to-end Machine Learning project that predicts customer churn using custom
 
 ---
 
-# 🚀 Live Demo
+## 🚀 Live Demo
 
-**Coming Soon (Streamlit Community Cloud)**
+🌐 https://customer-churn-prediction-system-hqf6kmye2tbmn8n5mzjurn.streamlit.app/
 
 ---
 
