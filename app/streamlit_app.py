@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
-import joblib
+
+from predict import predict_customer
+from config import APP_TITLE, APP_DESCRIPTION
 
 st.set_page_config(
     page_title="Customer Churn Prediction",
@@ -8,47 +10,37 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 Customer Churn Prediction System")
+st.title(APP_TITLE)
+st.write(APP_DESCRIPTION)
 
-st.write(
-    "Predict whether a telecom customer is likely to churn."
-)
+from pathlib import Path
 
-model = joblib.load("../models/churn_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-scaler = joblib.load("../models/scaler.pkl")
+DATA_PATH = BASE_DIR / "data" / "processed" / "churn_feature_engineered.csv"
+from config import DATA_PATH
+df = pd.read_csv(DATA_PATH)
 
-df = pd.read_csv(
-    "../data/processed/churn_feature_engineered.csv"
-)
-
-X = df.drop(columns=["Churn Value"])
-
-X = pd.get_dummies(
-    X,
-    drop_first=True
-)
-
-feature_names = X.columns
+st.sidebar.header("Customer Information")
 
 gender = st.sidebar.selectbox(
     "Gender",
-    ["Male","Female"]
+    ["Male", "Female"]
 )
 
 senior = st.sidebar.selectbox(
     "Senior Citizen",
-    ["Yes","No"]
+    ["Yes", "No"]
 )
 
 partner = st.sidebar.selectbox(
     "Partner",
-    ["Yes","No"]
+    ["Yes", "No"]
 )
 
 dependents = st.sidebar.selectbox(
     "Dependents",
-    ["Yes","No"]
+    ["Yes", "No"]
 )
 
 tenure = st.sidebar.slider(
@@ -61,22 +53,18 @@ tenure = st.sidebar.slider(
 monthly = st.sidebar.slider(
     "Monthly Charges",
     0.0,
-    150.0,
+    120.0,
     70.0
 )
 
 total = st.sidebar.number_input(
     "Total Charges",
-    0.0,
-    10000.0,
-    1500.0
+    value=1500.0
 )
 
 cltv = st.sidebar.number_input(
     "CLTV",
-    0,
-    10000,
-    4500
+    value=4500
 )
 
 contract = st.sidebar.selectbox(
@@ -91,8 +79,8 @@ contract = st.sidebar.selectbox(
 internet = st.sidebar.selectbox(
     "Internet Service",
     [
-        "Fiber optic",
         "DSL",
+        "Fiber optic",
         "No"
     ]
 )
@@ -107,7 +95,7 @@ payment = st.sidebar.selectbox(
     ]
 )
 
-if st.button("Predict"):
+if st.button("Predict Churn"):
     customer = {
         "Gender": gender,
         "Senior Citizen": senior,
@@ -131,121 +119,52 @@ if st.button("Predict"):
         "CLTV": cltv
     }
 
-    customer_df = pd.DataFrame([customer])
-    
-    customer_df["CLTV_per_Month"] = (
-        customer_df["CLTV"] /
-        (customer_df["Tenure Months"] + 1)
+    prediction, probability = predict_customer(
+        customer,
+        df
     )
 
-    customer_df["High_Value_Customer"] = (
-        customer_df["CLTV"] > df["CLTV"].median()
-    ).astype(int)
+    st.divider()
 
-    customer_df["Charge_Group"] = pd.cut(
-        customer_df["Monthly Charges"],
-        bins=[0,35,70,120],
-        labels=["Low","Medium","High"]
-    )
-
-    customer_df["Tenure_Group"] = pd.cut(
-        customer_df["Tenure Months"],
-        bins=[0,12,24,48,72],
-        labels=[
-            "New",
-            "Developing",
-            "Established",
-            "Loyal"
-        ]
-    )
-
-    risk_map = {
-        "Month-to-month":"High",
-        "One year":"Medium",
-        "Two year":"Low"
-    }
-
-    customer_df["Contract_Risk"] = (
-        customer_df["Contract"]
-        .map(risk_map)
-    )
-
-    service_cols = [
-        "Phone Service",
-        "Online Security",
-        "Online Backup",
-        "Device Protection",
-        "Tech Support",
-        "Streaming TV",
-        "Streaming Movies"
-    ]
-
-    customer_df["Service_Count"] = (
-        customer_df[service_cols]
-        .eq("Yes")
-        .sum(axis=1)
-    )
-
-    customer_df["Spend_Per_Month"] = (
-        customer_df["Total Charges"] /
-        (customer_df["Tenure Months"] + 1)
-    )
-
-    customer_df = pd.get_dummies(
-        customer_df,
-        drop_first=True
-    )
-
-    customer_df = customer_df.reindex(
-        columns=feature_names,
-        fill_value=0
-    )
-
-    customer_scaled = scaler.transform(
-        customer_df
-    )
-    
-    prediction = model.predict(
-        customer_scaled
-    )
-    
-    probability = model.predict_proba(
-        customer_scaled
-    )[0][1]
-    
     st.subheader("Prediction Result")
-    
+
     st.metric(
         "Churn Probability",
         f"{probability:.2%}"
     )
-    
-    if prediction[0] == 1:
-        st.error("Customer is likely to churn.")
-    
+
+    if prediction == 1:
+        st.error("⚠️ Customer is likely to churn.")
     else:
-        st.success("Customer is not likely to churn.")
-    
-    st.subheader("Recommended Action")
-    
+        st.success("✅ Customer is not likely to churn.")
+
     if probability >= 0.80:
-    
-        st.write("""
-    - Contact customer immediately
-    - Offer loyalty discount
-    - Assign customer success manager
-    """)
-    
+        st.error("🔴 High Risk")
+
     elif probability >= 0.50:
-    
-        st.write("""
-    - Send promotional offer
-    - Monitor customer engagement
-    """)
-    
+        st.warning("🟡 Medium Risk")
+
     else:
-    
+        st.success("🟢 Low Risk")
+
+    st.subheader("Business Recommendation")
+
+    if probability >= 0.80:
         st.write("""
-    - Continue regular engagement
-    - Maintain customer satisfaction
-    """)
+        - Contact the customer immediately.
+        - Offer a loyalty discount.
+        - Assign a customer success representative.
+        """)
+
+    elif probability >= 0.50:
+        st.write("""
+        - Send a promotional offer.
+        - Monitor customer engagement.
+        - Recommend additional services.
+        """)
+
+    else:
+        st.write("""
+        - Continue regular engagement.
+        - Maintain customer satisfaction.
+        """)
