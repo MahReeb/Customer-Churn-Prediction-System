@@ -1,47 +1,58 @@
 # 📊 Customer Churn Prediction System
 
-An end-to-end Machine Learning project that predicts whether a telecom customer is likely to churn. The project includes data analysis, feature engineering, model training, evaluation, a prediction pipeline, and a Streamlit web application for real-time predictions.
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-red)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+An end-to-end Machine Learning project that predicts customer churn using customer demographics, subscription information, billing history, and contract details. The project includes exploratory data analysis, feature engineering, model comparison, evaluation, and deployment through a Streamlit web application.
 
 ---
 
-## 🚀 Project Overview
+# 🚀 Live Demo
 
-Customer churn is one of the biggest challenges for subscription-based businesses. Acquiring a new customer is often much more expensive than retaining an existing one.
-
-This project builds a machine learning model that predicts customer churn and helps businesses identify high-risk customers so they can take proactive retention actions.
+**Coming Soon (Streamlit Community Cloud)**
 
 ---
 
-## 🎯 Business Problem
+# 📌 Project Overview
 
-Companies lose significant revenue when customers stop using their services.
+Customer churn is one of the biggest challenges for subscription-based businesses. Losing customers directly impacts revenue, while acquiring new customers is significantly more expensive than retaining existing ones.
 
-This project helps answer:
-
-- Which customers are most likely to churn?
-- What factors contribute most to churn?
-- How can businesses reduce customer attrition?
+This project develops a machine learning system capable of identifying customers who are likely to churn so businesses can proactively improve retention strategies.
 
 ---
 
-## 📂 Dataset
+# 🎯 Business Objective
 
-**Dataset:** IBM Telco Customer Churn Dataset
+The objectives of this project are to:
 
-The dataset includes:
+- Predict customer churn using Machine Learning
+- Compare multiple classification algorithms
+- Identify the most important churn drivers
+- Generate actionable business insights
+- Deploy a real-time prediction application using Streamlit
+
+---
+
+# 📂 Dataset
+
+**IBM Telco Customer Churn Dataset**
+
+Dataset includes:
 
 - Customer demographics
 - Contract information
 - Internet services
 - Payment methods
-- Monthly charges
-- Total charges
+- Monthly Charges
+- Total Charges
 - Customer Lifetime Value (CLTV)
-- Churn status
+- Churn Status
 
 ---
 
-## 🛠 Technologies Used
+# 🛠️ Technologies Used
 
 - Python
 - Pandas
@@ -52,38 +63,43 @@ The dataset includes:
 - XGBoost
 - Joblib
 - Streamlit
+- Git & GitHub
 
 ---
 
-## 📈 Machine Learning Workflow
+# 📈 Machine Learning Workflow
 
-1. Business Understanding
-2. Data Understanding
-3. Exploratory Data Analysis (EDA)
-4. Data Preprocessing
-5. Feature Engineering
-6. Model Training
-7. Model Evaluation
-8. Model Explainability
-9. Prediction Pipeline
-10. Streamlit Deployment
-
----
-
-## 🤖 Models Evaluated
-
-- Logistic Regression ✅ (Selected)
-- Decision Tree
-- Random Forest
-- Gradient Boosting
-- XGBoost
+- Business Understanding
+- Data Understanding
+- Exploratory Data Analysis
+- Data Preprocessing
+- Feature Engineering
+- Model Training
+- Model Evaluation
+- Feature Importance Analysis
+- Prediction Pipeline
+- Streamlit Deployment
 
 ---
 
-## 📊 Final Model Performance
+# 🤖 Models Compared
+
+| Model | Accuracy | ROC-AUC |
+|--------|---------:|--------:|
+| Logistic Regression | **80.3%** | **85.4%** |
+| Gradient Boosting | 79.8% | 85.2% |
+| Random Forest | 79.7% | 84.3% |
+| XGBoost | 79.8% | 84.2% |
+| Decision Tree | 72.6% | 65.2% |
+
+✅ **Selected Model:** Logistic Regression
+
+---
+
+# 📊 Model Performance
 
 | Metric | Score |
-|--------|------:|
+|---------|-------:|
 | Accuracy | **80.3%** |
 | Precision | **64.9%** |
 | Recall | **55.9%** |
@@ -92,48 +108,149 @@ The dataset includes:
 
 ---
 
-## 💡 Key Business Insights
+# 📷 Application Dashboard
 
-- Fiber optic customers showed a higher churn tendency.
-- New customers were more likely to churn.
-- Long-term contracts reduced churn significantly.
-- Customers with Online Security and Tech Support were less likely to churn.
-- Payment method was an important churn indicator.
+## Dashboard
+
+![Dashboard](images/dashboard.png)
 
 ---
 
-## 📁 Project Structure
+## Prediction Result
+
+![Prediction Result](images/prediction_result.png)
+
+---
+
+# 📊 Exploratory Data Analysis
+
+## Churn Distribution
+
+![Churn Distribution](images/churn_distribution.png)
+
+---
+
+## Contract Type vs Churn
+
+![Contract Type vs Churn](images/contract_type_vs_churn.png)
+
+---
+
+## Monthly Charges vs Churn
+
+![Monthly Charges vs Churn](images/monthly_charges_vs_churn.png)
+
+---
+
+## Payment Method vs Churn
+
+![Payment Method vs Churn](images/payment_method_vs_churn.png)
+
+---
+
+## Internet Service vs Churn
+
+![Internet Service vs Churn](images/internet_service_vs_churn.png)
+
+---
+
+## Gender vs Churn
+
+![Gender vs Churn](images/gender_vs_churn.png)
+
+---
+
+## Senior Citizen vs Churn
+
+![Senior Citizen vs Churn](images/senior_citizen_vs_churn.png)
+
+---
+
+## Tenure vs Churn
+
+![Tenure vs Churn](images/tenure_vs_churn.png)
+
+---
+
+## Correlation Heatmap
+
+![Correlation Heatmap](images/correlation_heatmap.png)
+
+---
+
+# 📈 Model Evaluation
+
+## Confusion Matrix
+
+![Confusion Matrix](images/confusion_matrix.png)
+
+---
+
+## ROC Curve
+
+![ROC Curve](images/roc_curve.png)
+
+---
+
+## Top 20 Feature Importance
+
+![Top Features](images/top20_churn_drivers.png)
+
+---
+
+# 💡 Key Business Insights
+
+- Fiber Optic customers have a higher probability of churn.
+- Month-to-month contracts are associated with increased churn.
+- Customers with longer tenure are less likely to leave.
+- Technical Support and Online Security reduce churn risk.
+- Payment method influences customer retention.
+
+---
+
+# 📁 Project Structure
 
 ```text
 Customer-Churn-Prediction-System/
-
+│
 ├── app/
+│   ├── streamlit_app.py
+│   ├── predict.py
+│   ├── preprocess.py
+│   └── config.py
+│
 ├── data/
+│   ├── raw/
+│   └── processed/
+│
 ├── images/
+│
 ├── models/
+│
 ├── notebooks/
-├── README.md
+│
 ├── requirements.txt
+├── README.md
 └── .gitignore
 ```
 
 ---
 
-## ▶️ Run the Project
+# ▶️ Installation
 
-Clone the repository:
+Clone the repository
 
 ```bash
 git clone https://github.com/MahReeb/Customer-Churn-Prediction-System.git
 ```
 
-Install dependencies:
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Streamlit application:
+Run the application
 
 ```bash
 streamlit run app/streamlit_app.py
@@ -141,35 +258,28 @@ streamlit run app/streamlit_app.py
 
 ---
 
-## 📸 Screenshots
+# 🔮 Future Improvements
 
-Add screenshots here after deployment:
-
-- Dashboard
-- Churn Prediction
-- Confusion Matrix
-- ROC Curve
-- Feature Importance
-
----
-
-## 🔮 Future Improvements
-
-- Hyperparameter tuning
-- Cross-validation
-- SHAP explainability
-- Docker deployment
-- Cloud deployment (AWS/Azure/GCP)
-- CI/CD pipeline
+- Hyperparameter Optimization
+- Cross Validation
+- SHAP Explainability
+- Docker Deployment
+- AWS / Azure Deployment
+- CI/CD Pipeline
+- REST API using FastAPI
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Muhammad Abdullah Hameed**
 
-Machine Learning | Data Science | Python | Power BI
+Machine Learning • Data Science • Python • Power BI
+
+GitHub: https://github.com/MahReeb
+
+LinkedIn: https://linkedin.com/in/muhammadabdullahhameed/
 
 ---
 
-⭐ If you found this project useful, consider giving it a star!
+⭐ If you found this project useful, please consider giving it a ⭐ on GitHub.
